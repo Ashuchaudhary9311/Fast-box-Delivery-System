@@ -1,0 +1,61 @@
+====================================================
+       FASTBOX LOGISTICS SIMULATION CLI
+====================================================
+ 1. Run Simulation on Base Case (data.json)
+ 2. Run Simulation on a Test Case (1 to 10)
+ 3. Visualize Coordinates in ASCII Grid Map
+ 4. Simulate Dynamic Event (Agent Joins Mid-Day)
+ 5. View Persistent Simulation History (SQLite DB)
+ 6. Export Last Best Agent Statistics to CSV
+ 7. Exit Program
+----------------------------------------------------
+Select an option (1-7): 1
+
+=== Running Base Case Simulation (fastbox_delivery/data/data.json) ===
+Enable random delivery delays (traffic, etc.)? (y/N): N
+
+--- Simulation Delivery Logs ---
+Agent A1 starting at initial coordinates (5, 5)
+  Travels from [5, 5] to Warehouse W1 at (0, 0) (dist: 7.07)
+  Picks up package P4 at Warehouse W1
+  Travels to destination (10, 10) (dist: 14.14)
+  Delivered package P4 at (10, 10)
+  Travels from [10, 10] to Warehouse W1 at (0, 0) (dist: 14.14)
+  Picks up package P1 at Warehouse W1
+  Travels to destination (30, 40) (dist: 50.00)
+  Delivered package P1 at (30, 40)
+Agent A1 completed all deliveries. Total distance: 85.36, Efficiency: 42.68
+
+Agent A2 starting at initial coordinates (60, 60)
+  Travels from [60, 60] to Warehouse W2 at (50, 75) (dist: 18.03)
+  Picks up package P5 at Warehouse W2
+  Travels to destination (40, 80) (dist: 11.18)
+  Delivered package P5 at (40, 80)
+  Travels from [40, 80] to Warehouse W2 at (50, 75) (dist: 11.18)
+  Picks up package P2 at Warehouse W2
+  Travels to destination (70, 90) (dist: 25.00)
+  Delivered package P2 at (70, 90)
+Agent A2 completed all deliveries. Total distance: 65.39, Efficiency: 32.69
+
+Agent A3 starting at initial coordinates (95, 30)
+  Travels from [95, 30] to Warehouse W3 at (100, 25) (dist: 7.07)
+  Picks up package P3 at Warehouse W3
+  Travels to destination (105, 20) (dist: 7.07)
+  Delivered package P3 at (105, 20)
+Agent A3 completed all deliveries. Total distance: 14.14, Efficiency: 14.14
+
+--- Final Summary Report ---
+╒══════════╤══════════════════════╤══════════════════╤═══════════════════════╕
+│ Agent ID │ Packages Delivered   │ Total Distance   │ Efficiency (Dist/Pkg) │
+╞══════════╪══════════════════════╪══════════════════╪═══════════════════════╡
+│ A1       │ 2                    │ 85.36            │ 42.68                 │
+├──────────┼──────────────────────┼──────────────────┼───────────────────────┤
+│ A2       │ 2                    │ 65.39            │ 32.69                 │
+├──────────┼──────────────────────┼──────────────────┼───────────────────────┤
+│ A3 *     │ 1                    │ 14.14            │ 14.14                 │
+╘══════════╧══════════════════════╧══════════════════╧═══════════════════════╛
+
+Most Efficient Agent (Best Performer): A3
+
+Simulation results logged to history database successfully.
+====================================================
